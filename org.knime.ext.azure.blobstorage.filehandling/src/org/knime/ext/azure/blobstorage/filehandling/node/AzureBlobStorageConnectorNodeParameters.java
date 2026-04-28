@@ -81,7 +81,6 @@ import org.knime.node.parameters.widget.number.NumberInputWidgetValidation.MinVa
  * @author AI Migration Pipeline v1.2
  */
 @LoadDefaultsForAbsentFields
-@SuppressWarnings("restriction")
 final class AzureBlobStorageConnectorNodeParameters implements NodeParameters {
 
     @Section(title = "File System Settings")

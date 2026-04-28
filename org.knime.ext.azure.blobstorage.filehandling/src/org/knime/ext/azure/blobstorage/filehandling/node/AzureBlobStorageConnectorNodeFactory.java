@@ -51,8 +51,6 @@ package org.knime.ext.azure.blobstorage.filehandling.node;
 import static org.knime.node.impl.description.PortDescription.fixedPort;
 
 import java.util.List;
-import java.util.Map;
-
 import org.knime.core.node.NodeDescription;
 import org.knime.core.node.NodeDialogPane;
 import org.knime.core.node.NodeFactory;
@@ -61,10 +59,7 @@ import org.knime.core.webui.node.dialog.NodeDialog;
 import org.knime.core.webui.node.dialog.NodeDialogFactory;
 import org.knime.core.webui.node.dialog.NodeDialogManager;
 import org.knime.core.webui.node.dialog.SettingsType;
-import org.knime.core.webui.node.dialog.defaultdialog.DefaultKaiNodeInterface;
 import org.knime.core.webui.node.dialog.defaultdialog.DefaultNodeDialog;
-import org.knime.core.webui.node.dialog.kai.KaiNodeInterface;
-import org.knime.core.webui.node.dialog.kai.KaiNodeInterfaceFactory;
 import org.knime.node.impl.description.DefaultNodeDescriptionUtil;
 import org.knime.node.impl.description.PortDescription;
 
@@ -73,9 +68,8 @@ import org.knime.node.impl.description.PortDescription;
  *
  * @author Alexander Bondaletov
  */
-@SuppressWarnings("restriction")
 public class AzureBlobStorageConnectorNodeFactory extends NodeFactory<AzureBlobStorageConnectorNodeModel>
-        implements NodeDialogFactory, KaiNodeInterfaceFactory {
+        implements NodeDialogFactory {
 
     @Override
     public AzureBlobStorageConnectorNodeModel createNodeModel() {
@@ -170,10 +164,5 @@ public class AzureBlobStorageConnectorNodeFactory extends NodeFactory<AzureBlobS
                 List.of(),
                 null
         );
-    }
-
-    @Override
-    public KaiNodeInterface createKaiNodeInterface() {
-        return new DefaultKaiNodeInterface(Map.of(SettingsType.MODEL, AzureBlobStorageConnectorNodeParameters.class));
     }
 }
