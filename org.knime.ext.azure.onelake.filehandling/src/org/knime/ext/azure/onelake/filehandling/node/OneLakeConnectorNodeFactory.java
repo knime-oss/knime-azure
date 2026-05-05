@@ -48,10 +48,10 @@
  */
 package org.knime.ext.azure.onelake.filehandling.node;
 
-import org.knime.node.parameters.legacy.nodeimpl.WebUINodeConfiguration;
-import org.knime.node.parameters.legacy.nodeimpl.WebUINodeFactory;
 import org.knime.ext.azure.fabric.port.FabricWorkspacePortObject;
 import org.knime.filehandling.core.port.FileSystemPortObject;
+import org.knime.node.parameters.legacy.nodeimpl.WebUINodeConfiguration;
+import org.knime.node.parameters.legacy.nodeimpl.WebUINodeFactory;
 
 /**
  * Node factory for the Microsoft OneLake File System Connector.
@@ -113,6 +113,15 @@ public class OneLakeConnectorNodeFactory extends WebUINodeFactory<OneLakeConnect
                     which is in preview and subject to change.
                 </li>
             </ul>
+            </p>
+
+            <p>
+            <b>Troubleshooting</b> <br/>
+            If the selected Fabric workspace is not accessible, ensure that your tenant allows applications running
+            outside of Fabric to access data via OneLake. Otherwise, the node might return an error such as
+            <tt>Unable to access the selected Fabric workspace.</tt> For more information, refer to the
+            <a href="https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security#\
+            allow-apps-running-outside-of-fabric-to-access-data-via-onelake">Microsoft documentation.</a>
             </p>
             """;
 
